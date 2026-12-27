@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal</title>
+    <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div>
+            <h1>Job Portal</h1>
+            <p>Find your next opportunity</p>
+        </div>
+
+        <nav class="main-nav">
+            <a href="#findJobs" class="nav-link active" id="jobsNavLink">
+                Find Jobs
+            </a>
+
+            <a href="#myApplications" class="nav-link" id="applicationsNavLink">
+                My Applications
+            </a>
+
+            <a href="#" class="nav-link" id="logoutLink">
+                Logout
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <!-- FIND JOBS SECTION -->
+    <div id="findJobs">
+
+        <section>
+            <h2>Find Your Next Job</h2>
+
+            <div class="job-search">
+                <input
+                        type="text"
+                        id="jobSearch"
+                        placeholder="Search by job title or company"
+                        aria-label="Search by job title or company">
+
+                <input
+                        type="text"
+                        id="locationSearch"
+                        placeholder="Enter location"
+                        aria-label="Search jobs by location">
+
+                <button id="searchJobsBtn">Search Jobs</button>
+            </div>
+        </section>
+
+        <section>
+            <h2>Available Jobs</h2>
+
+            <div id="jobListings" class="job-listings">
+                <p>Loading jobs...</p>
+            </div>
+        </section>
+
+    </div>
+
+
+    <!-- MY APPLICATIONS SECTION -->
+    <div id="myApplications" class="applications-page" hidden>
+
+        <div class="applications-main">
+
+            <div class="profile-grid">
+
+                <!-- Candidate Profile -->
+                <section class="candidate-profile">
+                    <h2>My Profile</h2>
+                    <div class="profile-card">
+                        <div class="profile-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
+                        <div class="profile-details">
+                            <h3>Candidate Information</h3>
+                            <p><strong>Name:</strong> <span id="profileName">Loading...</span></p>
+                            <p><strong>Email:</strong> <span id="profileEmail">Loading...</span></p>
+                            <p><strong>Phone:</strong> <span id="profilePhone">Not added yet</span></p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Resume Section -->
+                <section class="resume-section">
+                    <h2>My Resume</h2>
+                    <div class="resume-card">
+                        <p>Upload your latest resume for job applications.</p>
+                        <div class="resume-row">
+                            <input type="file" id="resumeFile"
+                                   class="resume-file-input" accept=".pdf,.doc,.docx">
+                            <label for="resumeFile" class="resume-choose-file">Choose File</label>
+                            <span id="resumeFileName">No resume uploaded</span>
+                            <button type="button" id="uploadResumeBtn">Upload Resume</button>
+                        </div>
+                        <p id="resumeMessage" class="resume-message" hidden></p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Application Dashboard -->
+            <section class="application-dashboard">
+
+                <h2>Application Dashboard</h2>
+
+                <div class="dashboard">
+
+                    <div class="stat-card total-card">
+                        <h3>Total Applications</h3>
+                        <p id="totalCount">0</p>
+                    </div>
+
+                    <div class="stat-card applied-card">
+                        <h3>Applied</h3>
+                        <p id="appliedCount">0</p>
+                    </div>
+
+                    <div class="stat-card interview-card">
+                        <h3>Interviews</h3>
+                        <p id="interviewCount">0</p>
+                    </div>
+
+                    <div class="stat-card offered-card">
+                        <h3>Offers</h3>
+                        <p id="offeredCount">0</p>
+                    </div>
+
+                    <div class="stat-card rejected-card">
+                        <h3>Rejected</h3>
+                        <p id="rejectedCount">0</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Track Applications -->
+            <section class="application-tracking">
+
+                <h2>Track Applications</h2>
+
+                <div class="application-filters">
+
+                    <div class="search-box">
+                        <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Search by company"
+                                aria-label="Search applications by company">
+                    </div>
+
+                    <select id="filterStatus">
+                        <option value="">All Statuses</option>
+                        <option value="APPLIED">Applied</option>
+                        <option value="INTERVIEW">Interview</option>
+                        <option value="OFFERED">Offered</option>
+                        <option value="REJECTED">Rejected</option>
+                    </select>
+
+                </div>
+
+                <div class="application-table-container">
+
+                    <table class="application-table">
+
+                        <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Job Title</th>
+                            <th>Location</th>
+                            <th>Application Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="applicationTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+<p id="formMessage" hidden></p>
+
+
+<!-- Existing JavaScript Files -->
+<script src="js/jobs.js"></script>
+<script src="js/applications.js?v=6"></script>
+<script src="js/resume.js"></script>
+<script src="js/logout.js?v=1"></script>
+
+
+<!-- Candidate Navigation -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const jobsSection = document.getElementById("findJobs");
+        const applicationsSection = document.getElementById("myApplications");
+
+        const jobsNavLink = document.getElementById("jobsNavLink");
+        const applicationsNavLink = document.getElementById("applicationsNavLink");
+
+        jobsNavLink.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            jobsSection.hidden = false;
+            applicationsSection.hidden = true;
+
+            jobsNavLink.classList.add("active");
+            applicationsNavLink.classList.remove("active");
+        });
+
+        applicationsNavLink.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            jobsSection.hidden = true;
+            applicationsSection.hidden = false;
+
+            applicationsNavLink.classList.add("active");
+            jobsNavLink.classList.remove("active");
+        });
+
+    });
+</script>
+
+</body>
+</html>

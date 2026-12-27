@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Job Portal</title>
+    <link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div>
+            <h1>Job Portal</h1>
+            <p>Manage job listings</p>
+        </div>
+
+        <nav class="main-nav">
+            <a href="#findJobs" class="nav-link active" id="jobsNavLink">
+                Find Jobs
+            </a>
+
+            <a href="#adminPanel" class="nav-link" id="adminNavLink">
+                Admin Panel
+            </a>
+
+            <a href="#" class="nav-link" id="logoutLink">
+                Logout
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <!-- FIND JOBS SECTION -->
+    <div id="findJobs">
+
+        <section>
+            <h2>Find Jobs</h2>
+
+            <div class="job-search">
+                <input
+                        type="text"
+                        id="jobSearch"
+                        placeholder="Search by job title or company">
+
+                <input
+                        type="text"
+                        id="locationSearch"
+                        placeholder="Enter location">
+
+                <button id="searchJobsBtn">Search Jobs</button>
+            </div>
+        </section>
+
+        <section>
+            <h2>Available Jobs</h2>
+
+            <div id="jobListings" class="job-listings">
+                <p>Loading jobs...</p>
+            </div>
+        </section>
+
+    </div>
+
+
+    <!-- ADMIN PANEL SECTION -->
+    <div id="adminPanel" hidden>
+
+        <section>
+            <h2>Post a New Job</h2>
+
+            <p id="jobFormMessage" aria-live="polite" hidden></p>
+
+            <form id="jobForm">
+
+                <input
+                        type="text"
+                        id="jobCompanyName"
+                        placeholder="Company Name"
+                        required>
+
+                <input
+                        type="text"
+                        id="jobTitleName"
+                        placeholder="Job Title"
+                        required>
+
+                <input
+                        type="text"
+                        id="jobLocation"
+                        placeholder="Location"
+                        required>
+
+                <select id="jobType" required>
+                    <option value="">Select Job Type</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Contract">Contract</option>
+                </select>
+
+                <input
+                        type="text"
+                        id="salaryRange"
+                        placeholder="Salary Range">
+
+                <textarea
+                        id="jobDescription"
+                        placeholder="Job Description"
+                        required></textarea>
+
+                <textarea
+                        id="jobRequirements"
+                        placeholder="Job Requirements"></textarea>
+
+                <button type="submit">Post Job</button>
+
+                <button
+                        type="button"
+                        id="cancelEditButton"
+                        hidden>
+                    Cancel Edit
+                </button>
+
+            </form>
+        </section>
+
+        <section>
+            <h2>Manage Job Listings</h2>
+
+            <div id="adminJobListings">
+                <p>Loading jobs...</p>
+            </div>
+        </section>
+
+    </div>
+
+</main>
+
+
+<script src="js/jobs.js?v=2"></script>
+<script src="js/admin.js?v=2"></script>
+<script src="js/logout.js?v=1"></script>
+
+
+<!-- ADMIN NAVIGATION -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const jobsSection = document.getElementById("findJobs");
+        const adminSection = document.getElementById("adminPanel");
+
+        const jobsNavLink = document.getElementById("jobsNavLink");
+        const adminNavLink = document.getElementById("adminNavLink");
+
+        jobsNavLink.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            jobsSection.hidden = false;
+            adminSection.hidden = true;
+
+            jobsNavLink.classList.add("active");
+            adminNavLink.classList.remove("active");
+        });
+
+        adminNavLink.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            jobsSection.hidden = true;
+            adminSection.hidden = false;
+
+            adminNavLink.classList.add("active");
+            jobsNavLink.classList.remove("active");
+        });
+
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Job Portal</title>
+
+    <link rel="stylesheet" href="css/style.css?v=7">
+    <link rel="stylesheet" href="css/auth.css?v=2">
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div>
+            <h1>Job Portal</h1>
+            <p>Welcome back</p>
+        </div>
+
+        <nav class="main-nav"></nav>
+    </div>
+</header>
+
+<main class="auth-container">
+
+    <div class="auth-intro">
+        <h2>Your job search, in one place</h2>
+        <ul>
+            <li>Browse and apply for open roles</li>
+            <li>Track the status of every application</li>
+            <li>Keep your resume up to date</li>
+        </ul>
+    </div>
+
+    <section class="auth-card">
+        <h2>Login</h2>
+        <p class="auth-description">Sign in to manage your job applications.</p>
+
+        <form id="loginForm">
+
+            <div class="auth-form-group">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="auth-form-group">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            </div>
+
+            <p id="loginMessage" class="auth-message" aria-live="polite" hidden></p>
+
+            <button type="submit" id="loginButton">Login</button>
+
+        </form>
+
+        <p class="auth-footer">
+            Don't have an account?
+            <a href="register.html">Create an account</a>
+        </p>
+    </section>
+
+</main>
+
+<script src="js/login.js"></script>
+
+</body>
+</html>

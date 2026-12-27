@@ -1,0 +1,487 @@
+/* ---------- 1. Theme and base ---------- */
+:root {
+    --navy: #14264d;
+    --primary: #2b59c3;
+    --primary-dark: #1f459c;
+    --soft: #eef3fd;
+    --text: #2c3850;
+    --muted: #66728a;
+    --line: #e2e8f4;
+    --danger: #c93640;
+    --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6fb;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; }
+h2 { font-size: 21px; margin-bottom: 18px; }
+
+/* ---------- 2. Header ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    padding: 14px 24px;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h1 { color: white; font-size: 24px; }
+header p { color: #b9c8ea; font-size: 13px; }
+
+.main-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 30px;
+}
+
+.main-nav a:hover { background: rgba(255, 255, 255, 0.12); }
+.main-nav a.active { background: white; color: var(--navy); }
+
+/* ---------- 3. Layout ---------- */
+main { max-width: 1248px; margin: 28px auto; padding: 0 24px; }
+
+section {
+    background: white;
+    padding: 26px;
+    margin-bottom: 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 16px rgba(20, 38, 77, 0.05);
+}
+
+/* ---------- 4. Forms and buttons ---------- */
+input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d3dbea;
+    border-radius: 9px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus, button:focus-visible {
+    outline: 3px solid #b9ccf6;
+    outline-offset: 1px;
+}
+
+textarea { min-height: 100px; resize: vertical; }
+
+button {
+    background: var(--primary);
+    color: white;
+    border: 1px solid transparent;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover { background: var(--primary-dark); }
+button:disabled { opacity: 0.6; cursor: default; }
+
+/* ---------- 5. Find Jobs ---------- */
+#findJobs > section:first-child {
+    background: linear-gradient(120deg, #1d3a78, #3568d4);
+    border: none;
+    padding: 36px 30px;
+}
+
+#findJobs > section:first-child h2 { color: white; font-size: 28px; }
+
+.job-search { display: flex; flex-wrap: wrap; gap: 10px; }
+.job-search input { flex: 1; min-width: 200px; border: none; }
+.job-search button { background: var(--navy); padding: 12px 28px; }
+.job-search button:hover { background: #0b1735; }
+
+.job-listings,
+#adminJobListings {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    align-items: start;
+    gap: 18px;
+}
+
+.job-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 8px;
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.job-card:hover { border-color: #b4c6ee; box-shadow: 0 8px 22px rgba(20, 38, 77, 0.1); }
+
+.job-card > h3 { width: 100%; font-size: 18px; }
+.job-card > p:first-of-type { width: 100%; color: var(--muted); font-size: 14px; }
+
+.job-card > p:not(:first-of-type) {
+    padding: 4px 12px;
+    border-radius: 30px;
+    background: var(--soft);
+    color: #2e4a80;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.job-card details { width: 100%; font-size: 14px; }
+.job-card summary { cursor: pointer; color: var(--primary); font-weight: 600; }
+.job-card h4 { margin-top: 10px; font-size: 14px; }
+.job-card > button { margin-top: 6px; }
+.job-listings .job-card > button { width: 100%; }
+
+/* ---------- 6. Profile and resume ---------- */
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 22px;
+    margin-bottom: 22px;
+}
+
+.profile-grid > section { margin-bottom: 0; }
+
+.profile-card { display: flex; align-items: flex-start; gap: 18px; }
+
+.profile-avatar {
+    flex: none;
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--soft);
+    font-size: 30px;
+}
+
+.profile-details { min-width: 0; }
+.profile-details h3 { font-size: 16px; margin-bottom: 8px; }
+.profile-details p { font-size: 14px; margin-top: 6px; overflow-wrap: anywhere; }
+.profile-details strong { display: inline-block; min-width: 62px; color: var(--muted); }
+
+.resume-card > p { margin-bottom: 14px; color: var(--muted); font-size: 14px; }
+
+.resume-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+    border: 2px dashed #c5d2ec;
+    border-radius: 11px;
+    background: #f8faff;
+}
+
+.resume-row .resume-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+}
+
+.resume-choose-file {
+    padding: 9px 16px;
+    border: 1px solid #c5d2ec;
+    border-radius: 9px;
+    background: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.resume-choose-file:hover { background: var(--soft); }
+.resume-file-input:focus-visible + .resume-choose-file { outline: 3px solid #b9ccf6; }
+
+#resumeFileName { flex: 1; min-width: 130px; font-size: 14px; overflow-wrap: anywhere; }
+
+.resume-card .resume-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #f8faff;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.resume-message::before {
+    content: "i";
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+}
+
+.resume-card .resume-message.success {
+    background: #ecfdf3;
+    border-color: #abefc6;
+    color: #067647;
+}
+
+.resume-message.success::before { content: "✓"; background: #17b26a; }
+
+.resume-card .resume-message.error {
+    background: #fef3f2;
+    border-color: #fecdca;
+    color: #b42318;
+}
+
+.resume-message.error::before { content: "!"; background: #d92d20; }
+
+/* ---------- 7. Dashboard ---------- */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.stat-card {
+    --accent: var(--primary);
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--accent);
+    border-radius: 12px;
+}
+
+.stat-card h3 { color: var(--muted); font-size: 13px; font-weight: 600; }
+.stat-card p { color: var(--accent); font-size: 34px; font-weight: 700; }
+
+.applied-card   { --accent: #2f80d8; }
+.interview-card { --accent: #6a52d9; }
+.offered-card   { --accent: #178a57; }
+.rejected-card  { --accent: #c93640; }
+
+/* ---------- 8. Applications table ---------- */
+.application-filters {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.application-table-container { overflow-x: auto; }
+
+.application-table { width: 100%; min-width: 820px; border-collapse: collapse; }
+
+.application-table th,
+.application-table td {
+    padding: 14px;
+    text-align: left;
+    font-size: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.application-table th {
+    background: var(--soft);
+    color: var(--navy);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.application-table tbody tr:hover { background: #f8faff; }
+
+#applicationTableBody td:last-child { white-space: nowrap; }
+
+#applicationTableBody td:last-child > select,
+#applicationTableBody td:last-child > button {
+    display: inline-block;
+    width: 140px;
+    height: 38px;
+    padding: 0 10px;
+    vertical-align: middle;
+}
+
+#applicationTableBody td:last-child > select {
+    appearance: none;
+    -webkit-appearance: none;
+    margin-right: 6px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    text-align-last: center;
+    cursor: pointer;
+}
+
+#applicationTableBody select option { background: white; color: var(--text); }
+
+#applicationTableBody button[onclick^="deleteApplication"] {
+    background: white;
+    border-color: #efc3c6;
+    color: var(--danger);
+}
+
+#applicationTableBody button[onclick^="deleteApplication"]:hover { background: #fdeeee; }
+
+/* ---------- Update Status dropdown ---------- */
+@supports (appearance: base-select) {
+    #applicationTableBody td:last-child > select,
+    #applicationTableBody td:last-child > select::picker(select) {
+        appearance: base-select;
+    }
+
+    /* The button */
+    #applicationTableBody td:last-child > select {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 38px;
+        padding: 0 14px;
+    }
+
+    #applicationTableBody td:last-child > select:hover { background: var(--primary-dark); }
+
+    #applicationTableBody select::picker-icon {
+        content: "▾";
+        transition: rotate 0.2s;
+    }
+
+    #applicationTableBody select:open::picker-icon { rotate: 180deg; }
+
+    /* The opened menu */
+    #applicationTableBody select::picker(select) {
+        min-width: 170px;
+        margin-top: 6px;
+        padding: 6px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0 12px 28px rgba(20, 38, 77, 0.16);
+    }
+
+    #applicationTableBody td:last-child select option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text);
+        cursor: pointer;
+    }
+
+    #applicationTableBody td:last-child select option:hover,
+    #applicationTableBody td:last-child select option:focus-visible {
+        background: var(--soft);
+        outline: none;
+    }
+
+    #applicationTableBody select option[hidden] { display: none; }
+    #applicationTableBody select option::checkmark { display: none; }
+
+    /* Coloured dot for each status */
+    #applicationTableBody select option::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--dot);
+    }
+
+    #applicationTableBody option[value="APPLIED"]   { --dot: #2f80d8; }
+    #applicationTableBody option[value="INTERVIEW"] { --dot: #6a52d9; }
+    #applicationTableBody option[value="OFFERED"]   { --dot: #178a57; }
+    #applicationTableBody option[value="REJECTED"]  { --dot: #c93640; }
+}
+
+/* ---------- 9. Admin ---------- */
+#jobForm {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+#jobForm textarea { grid-column: 1 / -1; }
+#jobForm button { justify-self: start; min-width: 160px; }
+
+#cancelEditButton,
+#adminJobListings button {
+    background: white;
+    border-color: #c5d2ec;
+    color: var(--primary-dark);
+}
+
+#cancelEditButton:hover,
+#adminJobListings button:hover { background: var(--soft); }
+
+#adminJobListings .job-card > button { padding: 8px 12px; font-size: 13px; }
+
+#adminJobListings button[onclick^="deleteJob"] { border-color: #efc3c6; color: var(--danger); }
+#adminJobListings button[onclick^="deleteJob"]:hover { background: #fdeeee; }
+
+#salaryRange { grid-column: 1 / -1; }
+
+/* Status line sits on its own row, above the buttons */
+#adminJobListings .job-card > p:last-of-type {
+    width: 100%;
+    padding: 0;
+    background: none;
+    color: var(--muted);
+}
+
+/* ---------- 10. Messages ---------- */
+#formMessage.success, #formMessage.error,
+#jobFormMessage.success, #jobFormMessage.error {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 999;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    padding: 14px 22px;
+    background: white;
+    border-left: 5px solid currentColor;
+    border-radius: 9px;
+    box-shadow: 0 8px 24px rgba(20, 38, 77, 0.18);
+    font-weight: 600;
+}
+
+#formMessage.success, #jobFormMessage.success { color: #178a57; }
+#formMessage.error, #jobFormMessage.error { color: var(--danger); }
