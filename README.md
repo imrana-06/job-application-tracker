@@ -157,3 +157,9 @@ http://localhost:8082/login.html
 - Resume files are stored in the local `uploads/resumes/` directory.
 - The `DB_PASSWORD` environment variable must be configured before starting the application.
 - Registration creates Candidate accounts. Admin access requires an appropriately configured Admin account.
+
+## Disclaimer
+
+- This project is developed for learning and portfolio demonstration purposes.
+- Company names and job listings are used as sample data only.
+- The project is not affiliated with or endorsed by any of the companies mentioned.
